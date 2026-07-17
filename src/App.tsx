@@ -7,15 +7,18 @@ import { LiveRecording } from './components/LiveRecording';
 import { Cockpit } from './components/Cockpit';
 import { Heatmap } from './components/Heatmap';
 import { AICards } from './components/AICards';
-import { Timeline } from './components/Timeline';
-import { Summary } from './components/Summary';
-import { ImplementationRecord } from './components/ImplementationRecord';
+import { ClassroomTimeline } from './components/ClassroomTimeline';
+import { ClassSummary } from './components/ClassSummary';
+import { TeachingAnalysis } from './components/TeachingAnalysis';
+import { TeachingRecord } from './components/TeachingRecord';
+import { Action } from './types';
 
 type Stage = 'welcome' | 'setup' | 'seat_prep' | 'prep' | 'running' | 'paused' | 'ended' | 'report';
 
 export default function App() {
   const [stage, setStage] = useState<Stage>('welcome');
   const [metrics, setMetrics] = useState({ understanding: 0, focus: 0, interaction: 0 });
+  const [actions, setActions] = useState<Action[]>([]);
 
   useEffect(() => {
     if (stage === 'running') {
@@ -44,12 +47,12 @@ export default function App() {
           <Heatmap stage={stage} />
         </div>
         <div className="col-span-12 lg:col-span-8 space-y-6">
-          <AICards stage={stage} />
+          <TeachingAnalysis stage={stage} />
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            <Timeline stage={stage} />
-            <Summary isEnded={stage === 'ended'} />
-            <ImplementationRecord stage={stage} />
+            <ClassroomTimeline stage={stage} />
+            <TeachingRecord stage={stage} actions={actions} />
           </div>
+          <ClassSummary stage={stage} />
         </div>
       </main>
     </div>

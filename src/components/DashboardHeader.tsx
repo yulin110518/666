@@ -1,13 +1,15 @@
-import { Activity, Clock, Zap } from 'lucide-react';
+import { Activity, Clock } from 'lucide-react';
 
 export function DashboardHeader({ stage, metrics, onStart, onEnd }: { stage: string, metrics: any, onStart: () => void, onEnd: () => void }) {
+  const statusLabels = { welcome: '欢迎', prep: '课堂准备', running: '正在进行', ended: '课堂结束', report: '教学复盘' };
+  
   return (
     <header className="bg-white border-b border-gray-200 px-6 py-4 flex items-center justify-between sticky top-0 z-10">
       <div>
-        <h1 className="text-xl font-semibold text-gray-900">高等数学 · 班级101</h1>
+        <h1 className="text-xl font-semibold text-gray-900">AI教学伙伴 · 高等数学 · 班级101</h1>
         <div className="flex gap-4 text-xs text-gray-500 mt-1">
-          <span>{stage === 'running' ? '00:24:00' : '等待开始'}</span>
-          <span className="flex items-center gap-1 text-gray-500 font-medium">{stage === 'running' ? <div className="w-2 h-2 rounded-full bg-green-500 animate-pulse" /> : ''} {stage === 'running' ? '正在进行' : '课前准备'}</span>
+          <span className="flex items-center gap-1"><Clock size={12}/> {stage === 'running' ? '00:24:00' : '等待开始'}</span>
+          <span className="flex items-center gap-1 text-gray-500 font-medium">{stage === 'running' ? <div className="w-2 h-2 rounded-full bg-green-500 animate-pulse" /> : ''} {statusLabels[stage as keyof typeof statusLabels] || '课堂观察'}</span>
         </div>
       </div>
       <div className="flex items-center gap-8">

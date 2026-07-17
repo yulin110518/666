@@ -1,5 +1,5 @@
 export function Heatmap({ stage }: { stage: string }) {
-  const grid = stage === 'running' 
+  const grid = stage === 'running' || stage === 'paused' || stage === 'ended' || stage === 'report'
     ? Array(16).fill(0).map(() => Math.random() > 0.8 ? 'bg-red-400' : Math.random() > 0.5 ? 'bg-yellow-400' : 'bg-green-400')
     : Array(16).fill('bg-gray-200');
 
@@ -11,7 +11,10 @@ export function Heatmap({ stage }: { stage: string }) {
   ];
   return (
     <div className="bg-white p-6 rounded-xl border border-gray-200 shadow-sm">
-      <h2 className="text-lg font-semibold mb-4">理解热力图 {stage === 'prep' && <span className='text-xs font-normal text-gray-400'>[可编辑座位]</span>}</h2>
+      <h2 className="text-lg font-semibold mb-4 flex justify-between">
+        理解热力图 
+        {stage === 'prep' && <button className='text-xs font-normal text-blue-600 hover:underline'>编辑座位图</button>}
+      </h2>
       <div className="flex gap-4">
         <div className="grid grid-cols-4 gap-2 w-32">
           {grid.map((color, i) => <div key={i} className={`h-6 rounded ${color}`} title={`学生 ${i+1}`} />)}
@@ -20,6 +23,7 @@ export function Heatmap({ stage }: { stage: string }) {
           {legend.map(l => <div key={l.label} className="flex items-center gap-2"><div className={`w-3 h-3 rounded ${l.color}`} /> {l.label}</div>)}
         </div>
       </div>
+      <div className="mt-4 text-xs text-gray-400">点击颜色查看理解困难原因 [模拟功能]</div>
     </div>
   );
 }
