@@ -1,0 +1,6 @@
+{
+  "name": "课堂小助手",
+  "description": "一个旨在实时辅助课堂教学的AI副驾驶，为教师提供教学思路、知识校验、学情分析和课堂节奏建议。",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

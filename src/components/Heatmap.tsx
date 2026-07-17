@@ -1,0 +1,25 @@
+export function Heatmap({ stage }: { stage: string }) {
+  const grid = stage === 'running' 
+    ? Array(16).fill(0).map(() => Math.random() > 0.8 ? 'bg-red-400' : Math.random() > 0.5 ? 'bg-yellow-400' : 'bg-green-400')
+    : Array(16).fill('bg-gray-200');
+
+  const legend = [
+    { label: '已理解', color: 'bg-green-400' },
+    { label: '部分', color: 'bg-yellow-400' },
+    { label: '困难', color: 'bg-red-400' },
+    { label: '暂无数据', color: 'bg-gray-200' }
+  ];
+  return (
+    <div className="bg-white p-6 rounded-xl border border-gray-200 shadow-sm">
+      <h2 className="text-lg font-semibold mb-4">理解热力图 {stage === 'prep' && <span className='text-xs font-normal text-gray-400'>[可编辑座位]</span>}</h2>
+      <div className="flex gap-4">
+        <div className="grid grid-cols-4 gap-2 w-32">
+          {grid.map((color, i) => <div key={i} className={`h-6 rounded ${color}`} title={`学生 ${i+1}`} />)}
+        </div>
+        <div className="text-xs space-y-1">
+          {legend.map(l => <div key={l.label} className="flex items-center gap-2"><div className={`w-3 h-3 rounded ${l.color}`} /> {l.label}</div>)}
+        </div>
+      </div>
+    </div>
+  );
+}
